@@ -24,6 +24,22 @@
             {{ error }}
           </v-alert>
 
+          <v-alert
+            v-if="untrustedServerHost"
+            type="warning"
+          >
+            This invite uses a server that isn't listed on this site:
+            <strong>{{ untrustedServerHost }}</strong>.
+            Joining sends it your display name, avatar and what you're watching.
+
+            <v-checkbox
+              v-model="trustServer"
+              label="I trust this server"
+              hide-details
+              dense
+            />
+          </v-alert>
+
           <v-expansion-panels
             multiple
           >
@@ -46,7 +62,7 @@
           <v-card-actions class="mt-2">
             <v-btn
               color="primary"
-              :disabled="!clientConnectable"
+              :disabled="!clientConnectable || (!!untrustedServerHost && !trustServer)"
               @click="joinInvite"
             >
               Join Invite
@@ -63,6 +79,7 @@ import { mapActions, mapGetters } from 'vuex';
 import redirection from '@/mixins/redirection';
 import { slPlayerClientId } from '@/player/constants';
 import linkWithRoom from '@/mixins/linkwithroom';
+import { getUntrustedServerHost } from '@/utils/trust';
 
 export default {
   name: 'RoomJoin',
@@ -94,6 +111,7 @@ export default {
 
     // Default true because default client is slplayer
     clientConnectable: true,
+    trustServer: false,
   }),
 
   computed: {
@@ -106,6 +124,10 @@ export default {
       'GET_ACTIVE_MEDIA_METADATA',
       'GET_CHOSEN_CLIENT',
     ]),
+
+    untrustedServerHost() {
+      return getUntrustedServerHost(this.server, this.GET_CONFIG);
+    },
   },
 
   async created() {
@@ -119,6 +141,10 @@ export default {
     ]),
 
     async joinInvite() {
+      if (this.untrustedServerHost && !this.trustServer) {
+        return;
+      }
+
       this.error = null;
       this.loading = true;
 
