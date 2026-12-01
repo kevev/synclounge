@@ -34,16 +34,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.3.0
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4.4.0
+        uses: actions/setup-node@v7.1.0
         with:
           # Do not set registry-url here: it breaks trusted publishing
           node-version: 22
-          cache: "npm"
+          # No dependency cache in the publishing job, so a poisoned cache can't reach a release
+          package-manager-cache: false
 
       - name: Update npm (trusted publishing needs npm >= 11.5.1)
         run: npm install -g npm@11
