@@ -1,5 +1,9 @@
 import Vue from 'vue';
+import { safeAvatarUrl } from '@/utils/trust';
 import stateFactory from './state';
+
+// Room members' avatars are only kept if they are hosted by Plex (see safeAvatarUrl)
+const withSafeThumb = (user) => ({ ...user, thumb: safeAvatarUrl(user.thumb) });
 
 export default {
   RESET: (state) => {
@@ -7,7 +11,9 @@ export default {
   },
 
   SET_USERS: (state, value) => {
-    state.users = value;
+    state.users = Object.fromEntries(
+      Object.entries(value).map(([id, user]) => [id, withSafeThumb(user)]),
+    );
   },
 
   SET_ROOM: (state, value) => {
@@ -51,7 +57,7 @@ export default {
   },
 
   SET_USER: (state, { id, data }) => {
-    Vue.set(state.users, id, data);
+    Vue.set(state.users, id, withSafeThumb(data));
   },
 
   SET_MESSAGES_USER_CACHE: (state, value) => {
