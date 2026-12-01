@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const syncloungeServer = require('syncloungeserver');
+const syncloungeServer = require('@kevev/syncloungeserver');
 const path = require('path');
 const config = require('./config');
 

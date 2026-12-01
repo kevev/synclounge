@@ -31,6 +31,11 @@
 
 SyncLounge (Previously PlexTogether) is a tool to sync [Plex](https://plex.tv) content across multiple players in multiple locations.
 
+> **Community-maintained fork** of [synclounge/synclounge](https://github.com/synclounge/synclounge),
+> published to npm as [`@kevev/synclounge`](https://www.npmjs.com/package/@kevev/synclounge).
+> It uses [`@kevev/syncloungeserver`](https://github.com/kevev/syncloungeserver), which includes
+> security fixes for public servers. Install with `sudo npm install -g @kevev/synclounge`.
+
 ## How it works
 
 SyncLounge aims to keep multiple viewing sessions in sync regardless of whether the clients are in the same room or across the globe. To do this SyncLounge utilizes a middle-man server to communicate between each of the SyncLounge clients. Users choose their Plex client, decide on a SyncLounge Server and Room name and join up. Your friends/family can do the same. Whoever joins the room first will become the host.
@@ -123,7 +128,7 @@ SERVERS='[{"name":"My Server","location":"Mothership","url":"https://myserver.co
 Make sure you have nodejs installed.
 
 ```sh
-sudo npm install -g synclounge
+sudo npm install -g @kevev/synclounge
 ```
 
 Then you can run it:
