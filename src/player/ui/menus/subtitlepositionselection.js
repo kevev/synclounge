@@ -3,13 +3,15 @@ import {
   setDisplay, getDescendantIfExists, removeAllChildren, focusOnTheChosenItem, checkmarkIcon,
 } from '@/player/ui/utils';
 import { subtitlePositions } from '@/utils/subtitleutils';
+import { icons } from '@/player/ui/icons';
 
 export default (store) => {
   class SubtitlePositionSelection extends shaka.ui.SettingsMenu {
     #watcherCancellers = [];
 
     constructor(parent, controls) {
-      super(parent, controls, 'swap_vert');
+      // Shaka 4.16+ expects SVG path data here, not an icon font name
+      super(parent, controls, icons.SWAP_VERT);
 
       this.#watcherCancellers = [
         store.watch(

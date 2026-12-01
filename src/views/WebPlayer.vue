@@ -507,6 +507,13 @@ export default {
   cursor: default;
 }
 
+/* Shaka draws its skip and seek icons larger (32px); match that for SyncLounge's own buttons */
+.shaka-replay10-button .material-svg-icon,
+.shaka-forward30-button .material-svg-icon,
+.shaka-nextbutton .material-svg-icon {
+  font-size: 32px;
+}
+
 .shaka-play-button {
   padding: 50px !important;
 }
