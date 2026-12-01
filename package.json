@@ -20,7 +20,7 @@
     "prepare": "if-env SKIP_BUILD=true && echo 'Skipping build' || npm run build"
   },
   "dependencies": {
-    "@kevev/syncloungeserver": "^8.0.90",
+    "@kevev/syncloungeserver": "^8.0.91",
     "nconf": "^0.13.0"
   },
   "devDependencies": {
