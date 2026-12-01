@@ -6,6 +6,8 @@
 // Path data from Google Material Symbols (https://github.com/google/material-design-icons),
 // licensed under the Apache License 2.0.
 
+/* eslint-disable max-len -- SVG path data cannot be wrapped */
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 export const icons = {
