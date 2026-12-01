@@ -507,6 +507,13 @@ export default {
   cursor: default;
 }
 
+/* Vuetify sets box-sizing: border-box on every element, so the 10px right padding Shaka gives
+   menu icons was taken out of the icon's own width (an 18px checkmark became about 8px).
+   Restore Shaka's intended sizing for its SVG icons. */
+.shaka-video-container .material-svg-icon {
+  box-sizing: content-box;
+}
+
 /* Shaka draws its skip and seek icons larger (32px); match that for SyncLounge's own buttons */
 .shaka-replay10-button .material-svg-icon,
 .shaka-forward30-button .material-svg-icon,
