@@ -1,4 +1,5 @@
 import shaka from 'shaka-player/dist/shaka-player.ui.debug';
+import { icons, createIcon } from '@/player/ui/icons';
 
 class Forward30Button extends shaka.ui.Element {
   constructor(parent, controls) {
@@ -8,8 +9,8 @@ class Forward30Button extends shaka.ui.Element {
     this.button = document.createElement('button');
     this.button.classList.add('shaka-forward30-button');
     this.button.classList.add('shaka-slplayer-button');
-    this.button.classList.add('material-icons-round');
-    this.button.textContent = 'forward_30';
+    this.button.setAttribute('aria-label', 'Forward 30 seconds');
+    createIcon(icons.FORWARD_30, this.button);
     this.parent.appendChild(this.button);
 
     // Listen for clicks on the button to start the next playback

@@ -1,5 +1,6 @@
 import shaka from 'shaka-player/dist/shaka-player.ui.debug';
 import { setDisplay, focusOnTheChosenItem } from '@/player/ui/utils';
+import { icons } from '@/player/ui/icons';
 
 const subtitleOffsets = {
   '+ 50': 50,
@@ -12,7 +13,8 @@ export default (store) => {
     #watcherCancellers = [];
 
     constructor(parent, controls) {
-      super(parent, controls, 'timer');
+      // Shaka 4.16+ expects SVG path data here, not an icon font name
+      super(parent, controls, icons.TIMER);
 
       this.#watcherCancellers = [
         store.watch(

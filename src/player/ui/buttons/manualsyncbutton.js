@@ -1,5 +1,6 @@
 import shaka from 'shaka-player/dist/shaka-player.ui.debug';
 import { setDisplay } from '@/player/ui/utils';
+import { icons, createIcon } from '@/player/ui/icons';
 
 export default (store) => {
   class ManualSyncButton extends shaka.ui.Element {
@@ -12,8 +13,8 @@ export default (store) => {
       this.button = document.createElement('button');
       this.button.classList.add('shaka-manualsync-button');
       this.button.classList.add('shaka-slplayer-button');
-      this.button.classList.add('material-icons-round');
-      this.button.textContent = 'sync';
+      this.button.setAttribute('aria-label', 'Sync to host');
+      createIcon(icons.SYNC, this.button);
       this.parent.appendChild(this.button);
 
       this.#watcherCancellers = [

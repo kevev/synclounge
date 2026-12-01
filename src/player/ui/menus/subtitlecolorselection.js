@@ -3,13 +3,15 @@ import {
   setDisplay, getDescendantIfExists, removeAllChildren, focusOnTheChosenItem, checkmarkIcon,
 } from '@/player/ui/utils';
 import { subtitleColors } from '@/utils/subtitleutils';
+import { icons } from '@/player/ui/icons';
 
 export default (store) => {
   class SubtitleColorSelection extends shaka.ui.SettingsMenu {
     #watcherCancellers = [];
 
     constructor(parent, controls) {
-      super(parent, controls, 'color_lens');
+      // Shaka 4.16+ expects SVG path data here, not an icon font name
+      super(parent, controls, icons.PALETTE);
 
       this.#watcherCancellers = [
         store.watch(

@@ -3,13 +3,15 @@ import {
   setDisplay, getDescendantIfExists, removeAllChildren, focusOnTheChosenItem, checkmarkIcon,
 } from '@/player/ui/utils';
 import { subtitleSizes } from '@/utils/subtitleutils';
+import { icons } from '@/player/ui/icons';
 
 export default (store) => {
   class SubtitleSizeSelection extends shaka.ui.SettingsMenu {
     #watcherCancellers = [];
 
     constructor(parent, controls) {
-      super(parent, controls, 'format_size');
+      // Shaka 4.16+ expects SVG path data here, not an icon font name
+      super(parent, controls, icons.FORMAT_SIZE);
 
       this.#watcherCancellers = [
         store.watch(

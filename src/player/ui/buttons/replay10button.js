@@ -1,4 +1,5 @@
 import shaka from 'shaka-player/dist/shaka-player.ui.debug';
+import { icons, createIcon } from '@/player/ui/icons';
 
 class Replay10Button extends shaka.ui.Element {
   constructor(parent, controls) {
@@ -8,8 +9,8 @@ class Replay10Button extends shaka.ui.Element {
     this.button = document.createElement('button');
     this.button.classList.add('shaka-replay10-button');
     this.button.classList.add('shaka-slplayer-button');
-    this.button.classList.add('material-icons-round');
-    this.button.textContent = 'replay_10';
+    this.button.setAttribute('aria-label', 'Back 10 seconds');
+    createIcon(icons.REPLAY_10, this.button);
     this.parent.appendChild(this.button);
 
     // Listen for clicks on the button to start the next playback

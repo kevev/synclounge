@@ -2,13 +2,15 @@ import shaka from 'shaka-player/dist/shaka-player.ui.debug';
 import {
   setDisplay, getDescendantIfExists, removeAllChildren, focusOnTheChosenItem, checkmarkIcon,
 } from '@/player/ui/utils';
+import { icons } from '@/player/ui/icons';
 
 export default (store) => {
   class MediaSelection extends shaka.ui.SettingsMenu {
     #watcherCancellers = [];
 
     constructor(parent, controls) {
-      super(parent, controls, 'view_list');
+      // Shaka 4.16+ expects SVG path data here, not an icon font name
+      super(parent, controls, icons.VIEW_LIST);
 
       this.#watcherCancellers = [
         store.watch(

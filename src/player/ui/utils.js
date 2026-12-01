@@ -1,3 +1,5 @@
+import { icons, createIcon } from '@/player/ui/icons';
+
 /**
    * Depending on the value of display, sets/removes the css class of element to
    * either display it or hide it.
@@ -45,12 +47,9 @@ export const removeAllChildren = (element) => {
 };
 
 export const checkmarkIcon = () => {
-  const icon = document.createElement('i');
-  icon.classList.add('material-icons-round');
+  // Same markup as Shaka Player's own checkmark (an SVG icon since Shaka 4.16)
+  const icon = createIcon(icons.CHECKMARK);
   icon.classList.add('shaka-chosen-item');
-  icon.textContent = 'done';
-  // Screen reader should ignore icon text.
-  icon.setAttribute('aria-hidden', 'true');
   return icon;
 };
 
