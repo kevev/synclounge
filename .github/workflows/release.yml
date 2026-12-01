@@ -56,13 +56,16 @@ jobs:
       - name: Lint
         run: npm run lint -- --no-fix
 
-      # This fork's version history continues from upstream's last release.
-      # Creates that starting tag once, if this repository has no version tags yet.
+      # This fork's version history continues from upstream's last release (v5.2.35).
+      # Until this repository has its own version tags, mark the commit the fork
+      # started from as v5.2.35 for this run only. The tag is local and never pushed:
+      # GitHub does not let the workflow token push tags onto old commits whose
+      # workflow files differ. semantic-release then pushes its own tag on the
+      # newest commit, and this step does nothing from then on.
       - name: Seed starting version tag
         run: |
           if [ -z "$(git tag --list 'v*')" ]; then
-            git tag v5.2.35 e3a8d0a36b26103159a534822881da266868e4cb
-            git push origin v5.2.35
+            git tag v5.2.35 322159e701c4090308143870e3e2af6128547634
           fi
 
       # The web app is built by the package's "prepare" script during npm publish
