@@ -78,8 +78,27 @@ export default {
 
   PUBLISH_SUBTITLE_POSITION: ({ getters }) => {
     console.debug('PUBLISH_SUBTITLE_POSITION');
+    const defaultStyle = subtitleRenderer.ass.styles.get('Default');
+    const position = getters.GET_SUBTITLE_POSITION;
+
     // eslint-disable-next-line no-underscore-dangle
-    subtitleRenderer.ass.styles.get('Default')._alignment = getters.GET_SUBTITLE_POSITION;
+    if (defaultStyle._alignment === position) {
+      return;
+    }
+
+    // eslint-disable-next-line no-underscore-dangle
+    defaultStyle._alignment = position;
+
+    // libjass copies the style's alignment into each dialogue the first time that dialogue is
+    // parsed (when it is pre-rendered or drawn), so lines already on screen or pre-rendered would
+    // keep the old position. Drop their parsed parts so they re-read the alignment when the
+    // following resize redraws them. Explicit {\an} tags in a line still win.
+    subtitleRenderer.ass.dialogues.forEach((dialogue) => {
+      if (dialogue.style === defaultStyle) {
+        // eslint-disable-next-line no-underscore-dangle, no-param-reassign
+        dialogue._parts = null;
+      }
+    });
   },
 
   PUBLISH_SUBTITLE_COLOR: async ({ getters }) => {
