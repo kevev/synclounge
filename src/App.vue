@@ -138,9 +138,13 @@
             <router-view v-else />
 
             <v-snackbar
+              ref="snackbar"
               :value="GET_SNACKBAR_OPEN"
               :color="GET_SNACKBAR_MESSAGE.color"
+              :style="snackbarStyle"
+              app
               bottom
+              right
               timeout="4000"
               content-class="text-center"
               @input="SET_SNACKBAR_OPEN"
@@ -166,6 +170,11 @@ import redirection from '@/mixins/redirection';
 import clipboard from '@/mixins/clipboard';
 import linkWithRoom from '@/mixins/linkwithroom';
 import { slPlayerClientId } from '@/player/constants';
+import { getSnackbarBottomOffset, snackbarObstacleSelector } from '@/utils/snackbar';
+
+// How often to re-check what the snackbar must avoid while it is showing (controls, menus and
+// the Skip Intro button can appear or move during its 4 seconds)
+const snackbarPlacementInterval = 250;
 
 export default {
   components: {
@@ -184,6 +193,8 @@ export default {
 
   data: () => ({
     numBackgroundErrors: 0,
+    snackbarBottomOffset: 0,
+    snackbarPlacementTimer: null,
   }),
 
   computed: {
@@ -257,6 +268,14 @@ export default {
         : 'transparent';
     },
 
+    snackbarStyle() {
+      // Overrides the bottom padding Vuetify's `app` snackbar computes; the safe-area inset keeps
+      // it clear of phone home indicators
+      return {
+        paddingBottom: `calc(${this.snackbarBottomOffset}px + env(safe-area-inset-bottom, 0px))`,
+      };
+    },
+
     bgHeight() {
       return this.$vuetify.breakpoint.height - this.$vuetify.application.top;
     },
@@ -302,6 +321,17 @@ export default {
       }
     },
 
+    GET_SNACKBAR_OPEN: {
+      handler(open) {
+        if (open) {
+          this.startSnackbarPlacement();
+        } else {
+          this.stopSnackbarPlacement();
+        }
+      },
+      immediate: true,
+    },
+
     async GET_NAVIGATE_HOME(navigate) {
       if (navigate) {
         console.debug('NAVIGATE_HOME');
@@ -338,6 +368,7 @@ export default {
 
   beforeDestroy() {
     document.removeEventListener('fullscreenchange', this.onFullScreenChange);
+    this.stopSnackbarPlacement();
   },
 
   methods: {
@@ -374,6 +405,36 @@ export default {
 
       console.warn('Error loading background, trying again', e);
       await this.FETCH_AND_SET_RANDOM_BACKGROUND_IMAGE();
+    },
+
+    updateSnackbarPlacement() {
+      const wrapper = this.$refs.snackbar?.$el?.querySelector?.('.v-snack__wrapper');
+
+      this.snackbarBottomOffset = getSnackbarBottomOffset({
+        snackbarRect: wrapper ? wrapper.getBoundingClientRect() : null,
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        topInset: this.$vuetify.application.bar + this.$vuetify.application.top,
+        obstacles: [...document.querySelectorAll(snackbarObstacleSelector)],
+      });
+    },
+
+    startSnackbarPlacement() {
+      this.stopSnackbarPlacement();
+      this.updateSnackbarPlacement();
+      // Measure again once the snackbar box exists, since its width decides what it overlaps
+      this.$nextTick(this.updateSnackbarPlacement);
+      this.snackbarPlacementTimer = setInterval(
+        this.updateSnackbarPlacement,
+        snackbarPlacementInterval,
+      );
+    },
+
+    stopSnackbarPlacement() {
+      if (this.snackbarPlacementTimer) {
+        clearInterval(this.snackbarPlacementTimer);
+        this.snackbarPlacementTimer = null;
+      }
     },
 
     onFullScreenChange() {

@@ -5,7 +5,7 @@
     :label="chatboxLabel"
     hide-details
     single-line
-    class="ml-2 mr-2 pr-1"
+    class="message-input ml-2 mr-2 pr-1"
     @click:append-outer="sendMessage"
     @keyup.enter.native="sendMessage"
   />
