@@ -142,9 +142,10 @@
               :value="GET_SNACKBAR_OPEN"
               :color="GET_SNACKBAR_MESSAGE.color"
               :style="snackbarStyle"
+              :right="!snackbarPlayerFrame"
+              class="sl-snackbar"
               app
               bottom
-              right
               timeout="4000"
               content-class="text-center"
               @input="SET_SNACKBAR_OPEN"
@@ -170,7 +171,9 @@ import redirection from '@/mixins/redirection';
 import clipboard from '@/mixins/clipboard';
 import linkWithRoom from '@/mixins/linkwithroom';
 import { slPlayerClientId } from '@/player/constants';
-import { getSnackbarBottomOffset, snackbarObstacleSelector } from '@/utils/snackbar';
+import {
+  getSnackbarBottomOffset, getSnackbarPlayerFrame, snackbarObstacleSelector,
+} from '@/utils/snackbar';
 
 // How often to re-check what the snackbar must avoid while it is showing (controls, menus and
 // the Skip Intro button can appear or move during its 4 seconds)
@@ -194,6 +197,7 @@ export default {
   data: () => ({
     numBackgroundErrors: 0,
     snackbarBottomOffset: 0,
+    snackbarPlayerFrame: null,
     snackbarPlacementTimer: null,
   }),
 
@@ -269,10 +273,17 @@ export default {
     },
 
     snackbarStyle() {
-      // Overrides the bottom padding Vuetify's `app` snackbar computes; the safe-area inset keeps
-      // it clear of phone home indicators
+      // Overrides the paddings Vuetify's `app` snackbar computes; the safe-area inset keeps it
+      // clear of phone home indicators. Over the player, the side paddings centre it on the player.
+      const frame = this.snackbarPlayerFrame;
+
       return {
         paddingBottom: `calc(${this.snackbarBottomOffset}px + env(safe-area-inset-bottom, 0px))`,
+        ...(frame && {
+          paddingLeft: `${frame.left}px`,
+          paddingRight: `${frame.right}px`,
+          ...(frame.maxWidth && { '--sl-snackbar-max-width': `${frame.maxWidth}px` }),
+        }),
       };
     },
 
@@ -409,13 +420,22 @@ export default {
 
     updateSnackbarPlacement() {
       const wrapper = this.$refs.snackbar?.$el?.querySelector?.('.v-snack__wrapper');
-
-      this.snackbarBottomOffset = getSnackbarBottomOffset({
-        snackbarRect: wrapper ? wrapper.getBoundingClientRect() : null,
+      const viewport = {
         viewportWidth: window.innerWidth,
         viewportHeight: window.innerHeight,
         topInset: this.$vuetify.application.bar + this.$vuetify.application.top,
+      };
+
+      this.snackbarPlayerFrame = getSnackbarPlayerFrame({
+        ...viewport,
+        controls: document.querySelector('.shaka-bottom-controls'),
+      });
+
+      this.snackbarBottomOffset = getSnackbarBottomOffset({
+        ...viewport,
+        snackbarRect: wrapper ? wrapper.getBoundingClientRect() : null,
         obstacles: [...document.querySelectorAll(snackbarObstacleSelector)],
+        minOffset: this.snackbarPlayerFrame?.bottom ?? 0,
       });
     },
 
@@ -451,3 +471,10 @@ export default {
   },
 };
 </script>
+
+<style>
+/* Narrower over the player so it never reaches an open settings menu (see utils/snackbar.js) */
+.sl-snackbar .v-snack__wrapper {
+  max-width: var(--sl-snackbar-max-width, 672px);
+}
+</style>
