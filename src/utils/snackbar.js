@@ -16,6 +16,10 @@ const snackbarMinWidth = 344;
 const snackbarMaxWidth = 672;
 const defaultSnackbarHeight = 48;
 
+// Height of Shaka's control bar (seek bar + buttons). Outside the player the snackbar is kept this
+// far up too, so notifications show in the same place on every screen.
+export const snackbarDefaultBottomOffset = 56;
+
 // Room to keep free on each side of the player for an open Shaka settings menu (15px from the
 // player's right edge, 190px minimum width, usually ~240px with values shown) plus a gap
 const playerMenuReserve = 15 + 260 + snackbarMargin;
