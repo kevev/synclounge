@@ -142,7 +142,6 @@
               :value="GET_SNACKBAR_OPEN"
               :color="GET_SNACKBAR_MESSAGE.color"
               :style="snackbarStyle"
-              :right="!snackbarPlayerFrame"
               class="sl-snackbar"
               app
               bottom
@@ -173,6 +172,7 @@ import linkWithRoom from '@/mixins/linkwithroom';
 import { slPlayerClientId } from '@/player/constants';
 import {
   getSnackbarBottomOffset, getSnackbarPlayerFrame, snackbarObstacleSelector,
+  snackbarDefaultBottomOffset,
 } from '@/utils/snackbar';
 
 // How often to re-check what the snackbar must avoid while it is showing (controls, menus and
@@ -274,7 +274,8 @@ export default {
 
     snackbarStyle() {
       // Overrides the paddings Vuetify's `app` snackbar computes; the safe-area inset keeps it
-      // clear of phone home indicators. Over the player, the side paddings centre it on the player.
+      // clear of phone home indicators. It is centred between the drawers everywhere; over the
+      // player, the side paddings centre it on the player.
       const frame = this.snackbarPlayerFrame;
 
       return {
@@ -435,7 +436,8 @@ export default {
         ...viewport,
         snackbarRect: wrapper ? wrapper.getBoundingClientRect() : null,
         obstacles: [...document.querySelectorAll(snackbarObstacleSelector)],
-        minOffset: this.snackbarPlayerFrame?.bottom ?? 0,
+        // Outside the player, keep the same height as above the player's controls
+        minOffset: this.snackbarPlayerFrame?.bottom ?? snackbarDefaultBottomOffset,
       });
     },
 
