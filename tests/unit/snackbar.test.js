@@ -3,17 +3,25 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 
+// Node needs the file extension to import an ES module
+/* eslint-disable import/extensions */
 import {
   getSnackbarBottomOffset,
   getSnackbarPlayerFrame,
   snackbarDefaultBottomOffset,
   snackbarObstacleSelector,
 } from '../../src/utils/snackbar.js';
+/* eslint-enable import/extensions */
 
 const makeRect = ({
   left, top, width, height,
 }) => ({
-  left, top, width, height, right: left + width, bottom: top + height,
+  left,
+  top,
+  width,
+  height,
+  right: left + width,
+  bottom: top + height,
 });
 
 // Minimal stand-in for a DOM element: what the code reads is getClientRects() (is it rendered?)
