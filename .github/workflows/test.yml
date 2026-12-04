@@ -31,6 +31,9 @@ jobs:
         env:
           SKIP_BUILD: true
 
+      - name: Unit tests
+        run: npm test
+
       - name: Lint
         run: npm run lint -- --no-fix
 

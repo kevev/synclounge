@@ -17,6 +17,7 @@
     "build": "vue-cli-service build --modern",
     "lint": "vue-cli-service lint",
     "lint:style": "vue-cli-service lint:style",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/unit/*.test.js\"",
     "prepare": "if-env SKIP_BUILD=true && echo 'Skipping build' || npm run build"
   },
   "dependencies": {
